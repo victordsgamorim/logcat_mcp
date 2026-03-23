@@ -1,0 +1,21 @@
+{
+  "device": {
+    "target_device": null,
+    "emulator_target_device": null,
+    "adb_path": null,
+    "adb_timeout": 30
+  },
+  "filter": {
+    "since": 60,
+    "default_package": "package:mine",
+    "tags": []
+  },
+  "log_levels": {
+    "verbose": true,
+    "debug": true,
+    "info": true,
+    "warn": true,
+    "error": true,
+    "fatal": true
+  }
+}

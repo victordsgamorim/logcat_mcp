@@ -1,0 +1,38 @@
+[
+  {
+    "name": "adb_devices",
+    "description": "List connected ADB devices.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "logcat_dump",
+    "description": "Dump the current logcat buffer. Optionally target a device by serial. Use `package` to filter logs to a specific app (like Android Studio's package:mine). When investigating memory issues, filter with tags like 'ActivityManager', 'LowMemoryKiller', 'am_low_memory', 'art', or 'GC'. For crashes, look for priority E/F lines and filter with tags like 'AndroidRuntime', 'FATAL', or 'ANR'.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "serial": {
+          "type": "string",
+          "description": "Device serial (from adb_devices). Omit to use the default device."
+        },
+        "package": {
+          "type": "string",
+          "description": "Android package name to filter logs by (e.g. 'com.example.app'). Resolves the package to its PID(s) and shows only matching log lines. Use 'package:mine' to auto-detect the foreground app on the device."
+        },
+        "since": {
+          "type": "integer",
+          "description": "Only return logs from this many seconds ago (e.g. 60 for last minute, 300 for last 5 minutes). Uses the device clock so host/device drift doesn't matter."
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Filter logs to only show lines matching these tags (e.g. ['ActivityManager', 'NetworkMonitor']). Matching is case-insensitive and partial (a tag filter of 'Activity' matches 'ActivityManager'). Falls back to filter.tags from config.json."
+        }
+      },
+      "required": []
+    }
+  }
+]
